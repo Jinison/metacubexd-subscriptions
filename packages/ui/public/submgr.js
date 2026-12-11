@@ -24,7 +24,9 @@
 
   const style = document.createElement('style')
   style.textContent = `
-    #sm-fab{position:fixed;right:1.25rem;bottom:5rem;z-index:80;padding:.65rem 1rem;
+    #sm-fab{position:fixed;right:1.25rem;
+      /* Sit below MetaCubeXD's page-specific back-to-top control on mobile. */
+      bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:80;padding:.65rem 1rem;
       border:1px solid var(--color-base-300,GrayText);border-radius:999px;
       color:var(--color-primary-content,HighlightText);background:var(--color-primary,Highlight);
       cursor:pointer;font:inherit}
@@ -56,6 +58,44 @@
   fab.textContent = text('+ Subscriptions', '+ 订阅管理')
   fab.setAttribute('aria-haspopup', 'dialog')
   document.body.appendChild(fab)
+
+  // Follow MetaCubeXD's page-specific back-to-top control when there is room.
+  // On short mobile viewports the bottom nav leaves no vertical slot, so move
+  // to the opposite bottom corner instead of intercepting the existing button.
+  const positionFab = () => {
+    const backToTop = document.querySelector('[data-testid="scroll-to-top"]')
+    if (!backToTop || getComputedStyle(backToTop).visibility === 'hidden') {
+      fab.style.top = ''
+      fab.style.bottom = 'calc(5rem + env(safe-area-inset-bottom))'
+      fab.style.left = ''
+      fab.style.right = '1.25rem'
+      return
+    }
+    const targetRect = backToTop.getBoundingClientRect()
+    const fabRect = fab.getBoundingClientRect()
+    const nav = document.querySelector(
+      'nav[aria-label="Mobile bottom navigation"]',
+    )
+    const navTop = nav?.getBoundingClientRect().top ?? window.innerHeight
+    const belowTop = targetRect.bottom + 8
+    const hasVerticalSlot = belowTop + fabRect.height <= navTop - 8
+    if (hasVerticalSlot) {
+      fab.style.top = `${belowTop}px`
+      fab.style.bottom = 'auto'
+      fab.style.left = 'auto'
+      fab.style.right = `${Math.max(16, window.innerWidth - targetRect.right)}px`
+    } else {
+      fab.style.top = 'auto'
+      fab.style.bottom = `calc(${Math.max(16, window.innerHeight - navTop + 12)}px + env(safe-area-inset-bottom))`
+      fab.style.left = '1.25rem'
+      fab.style.right = 'auto'
+    }
+  }
+  const fabObserver = new MutationObserver(positionFab)
+  fabObserver.observe(document.body, { subtree: true, childList: true })
+  window.addEventListener('resize', positionFab)
+  document.addEventListener('scroll', positionFab, true)
+  requestAnimationFrame(positionFab)
 
   const dialog = document.createElement('dialog')
   dialog.id = 'sm-dialog'
