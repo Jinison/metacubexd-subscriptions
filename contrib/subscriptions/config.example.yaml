@@ -1,0 +1,17 @@
+# Synthetic example only. No real subscriptions or credentials are included.
+# Change this placeholder before starting Mihomo. Keep the real file outside git.
+mixed-port: 7898
+allow-lan: false
+mode: rule
+log-level: warning
+external-controller: 127.0.0.1:9098
+secret: replace-this-placeholder-with-a-random-local-secret
+external-ui: ./ui
+proxy-providers: {}
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - DIRECT
+rules:
+  - MATCH,Proxy

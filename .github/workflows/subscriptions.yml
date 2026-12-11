@@ -1,0 +1,34 @@
+name: Local subscription extension
+
+on:
+  push:
+    paths:
+      - 'contrib/subscriptions/**'
+      - 'packages/ui/public/submgr.js'
+      - 'packages/ui/plugins/subscriptions.client.ts'
+      - '.github/workflows/subscriptions.yml'
+  pull_request:
+    paths:
+      - 'contrib/subscriptions/**'
+      - 'packages/ui/public/submgr.js'
+      - 'packages/ui/plugins/subscriptions.client.ts'
+      - '.github/workflows/subscriptions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r contrib/subscriptions/requirements.txt
+      - run: python -m unittest discover -s contrib/subscriptions -p 'test_*.py' -v
+      - run: node --check packages/ui/public/submgr.js

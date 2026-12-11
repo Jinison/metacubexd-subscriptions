@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   release-please:
+    # The fork must not run upstream's release infrastructure or require its secrets.
+    if: github.repository == 'MetaCubeX/metacubexd'
     permissions:
       contents: write
       pull-requests: write

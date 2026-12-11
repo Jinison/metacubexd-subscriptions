@@ -35,3 +35,18 @@ coverage
 
 # impeccable working dir (critique snapshots, render sidecar)
 .impeccable/
+
+# Local subscription-manager runtime data (never publish credentials)
+.venv/
+__pycache__/
+*.pyc
+.test-submgr-*/
+.submgr-token*
+*.submgr.lock
+*.submgr-backup-*
+*.before-subscriptions*
+runtime/
+providers/
+config.yaml
+!docs/config.yaml
+!contrib/subscriptions/config.example.yaml

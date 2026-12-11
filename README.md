@@ -1,3 +1,36 @@
+# metacubexd-subscriptions
+
+**Community fork by [Jinison](https://github.com/Jinison), based on
+[MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd). This is not an
+official MetaCubeX release.**
+
+This fork publishes the local, headless Mihomo subscription-management extension:
+a **Subscriptions / 订阅管理** button inside the dashboard, with add, delete and
+refresh operations backed by an optional loopback-only Python service. It does
+not require a second management webpage or a desktop GUI process.
+
+- Source integration: `packages/ui/plugins/subscriptions.client.ts` and
+  `packages/ui/public/submgr.js`.
+- Local API, installer and isolated tests: `contrib/subscriptions/`.
+- Bearer authentication, origin/Host checks, masked subscription URLs, YAML-safe
+  updates, validation before apply, private backups and reload rollback.
+- **No personal subscriptions, tokens, proxy configs, binaries, caches or logs
+  are included.** Examples use synthetic values only.
+
+**[Installation and security notes (中文)](contrib/subscriptions/README.md)**
+
+Upstream source snapshot: `c4d05d444f935c33cd8be20b23788e76b86cb7cf` (v1.280.1).
+The original [MIT license](LICENSE), MetaCubeX copyright notice, source tree and
+Git history are retained. New fork-specific code is also MIT-licensed.
+
+The upstream README is preserved below for attribution and reference. Its
+"official" branding, hosted sites, images and download links refer to the
+**upstream project**, not builds of this fork. Newer upstream desktop/server
+agents also provide profile management; this extension specifically serves
+standalone/headless Mihomo with a local static dashboard.
+
+---
+
 <div align="center">
 
 # metacubexd
