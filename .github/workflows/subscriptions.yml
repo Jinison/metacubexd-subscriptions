@@ -8,11 +8,8 @@ on:
       - 'packages/ui/plugins/subscriptions.client.ts'
       - '.github/workflows/subscriptions.yml'
   pull_request:
-    paths:
-      - 'contrib/subscriptions/**'
-      - 'packages/ui/public/submgr.js'
-      - 'packages/ui/plugins/subscriptions.client.ts'
-      - '.github/workflows/subscriptions.yml'
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
